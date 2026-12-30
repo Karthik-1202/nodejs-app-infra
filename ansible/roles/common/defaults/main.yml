@@ -1,0 +1,9 @@
+---
+common_timezone: Asia/Kolkata
+common_packages:
+  - curl
+  - htop
+  - jq
+  - prometheus-node-exporter
+  - ufw
+  - unattended-upgrades

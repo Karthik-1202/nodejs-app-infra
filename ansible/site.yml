@@ -1,0 +1,7 @@
+---
+- name: Configure the monitoring server
+  hosts: monitoring
+  become: true
+  roles:
+    - common
+    - docker

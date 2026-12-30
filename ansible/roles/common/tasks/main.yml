@@ -1,0 +1,45 @@
+---
+- name: Install the base packages
+  ansible.builtin.apt:
+    name: "{{ common_packages }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Set the timezone
+  community.general.timezone:
+    name: "{{ common_timezone }}"
+
+- name: Turn off root login over SSH
+  ansible.builtin.copy:
+    content: "PermitRootLogin no\n"
+    dest: /etc/ssh/sshd_config.d/10-hardening.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart SSH
+
+# SSH is allowed before the firewall starts, so you can't lock yourself out
+- name: Allow SSH through the firewall
+  community.general.ufw:
+    rule: allow
+    name: OpenSSH
+
+- name: Allow metrics from the private network only
+  community.general.ufw:
+    rule: allow
+    port: "9100"
+    proto: tcp
+    src: "{{ metrics_source }}"
+
+- name: Start the firewall and block everything else
+  community.general.ufw:
+    state: enabled
+    policy: deny
+    direction: incoming
+
+- name: Make sure node exporter is running
+  ansible.builtin.service:
+    name: prometheus-node-exporter
+    state: started
+    enabled: true
