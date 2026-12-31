@@ -1,0 +1,14 @@
+---
+- name: Prometheus restart            # must match your notify text exactly
+  community.docker.docker_compose_v2:
+    project_src: "{{ monitoring_dir }}"
+    services:
+      - prometheus             # the service name from compose.yml.j2
+    state: restarted
+
+- name: Grafana restart            # must match your notify text exactly
+  community.docker.docker_compose_v2:
+    project_src: "{{ monitoring_dir }}"
+    services:
+      - grafana             # the service name from compose.yml.j2
+    state: restarted
