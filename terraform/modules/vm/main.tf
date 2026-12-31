@@ -24,11 +24,12 @@ resource "azurerm_network_interface" "Azure-VM_NIC" {
 
 resource "azurerm_linux_virtual_machine" "main" {
   name                  = "${var.name}-vm"
-  location              = "${var.location}-vm"
-  resource_group_name   = "${var.resource_group_name}-vm"
+  location              = var.location
+  resource_group_name   = var.resource_group_name
   network_interface_ids = [azurerm_network_interface.Azure-VM_NIC.id]
-  vm_size               = var.vm_size
+  size = var.vm_size
   computer_name         = "${var.name}-Monitoring"
+  admin_username = var.admin_username
   admin_ssh_key {
     username   = var.admin_username
     public_key = var.ssh_public_key
