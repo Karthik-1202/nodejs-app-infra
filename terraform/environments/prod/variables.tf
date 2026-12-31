@@ -14,3 +14,20 @@ variable "admin_ip" {
   description = "Your public IP in CIDR form, for example 203.0.113.10/32"
   type        = string
 }
+
+variable "admin_username" {
+  type        = string
+  description = "Admin username for the Azure VM"
+  
+}
+
+variable "vm_size" {
+  type        = string
+  description = "Azure VM size for the monitoring node"
+  
+}
+
+variable "ssh_public_key" {
+  description = "Your SSH public key for accessing the VM"
+  type        = string
+}

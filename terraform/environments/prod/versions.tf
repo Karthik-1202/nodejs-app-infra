@@ -12,7 +12,7 @@ terraform {
 }
 
 provider "azurerm" {
-  resource_providers_to_register = ["Microsoft.Network"]
+  resource_providers_to_register = ["Microsoft.Network", "Microsoft.Compute"]
 
   features {}
 }
